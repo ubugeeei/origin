@@ -115,6 +115,31 @@ in
           };
         }
         {
+          name = "com.superlogical.rex";
+          value = builtins.listToAttrs [
+            {
+              name = "Workspace.terminalFontName";
+              value = "JetBrainsMono Nerd Font Mono";
+            }
+            {
+              name = "Workspace.terminalFontPointSize";
+              value = 14;
+            }
+            {
+              name = "Workspace.terminalPaddingX";
+              value = 18;
+            }
+            {
+              name = "Workspace.terminalPaddingY";
+              value = 14;
+            }
+            {
+              name = "Workspace.terminalCursorStyle";
+              value = "bar";
+            }
+          ];
+        }
+        {
           name = "dev.ensan.inputmethod.azooKeyMac";
           value = builtins.listToAttrs [
             {
@@ -216,13 +241,13 @@ in
     user = {
       envVariables = shellEnv.launchdEnvVariables;
       agents = {
-        ghostty-quick-terminal = {
+        rex-quick-terminal = {
           serviceConfig = {
             ProgramArguments = [
               "/usr/bin/open"
               "-gj"
               "-a"
-              "Ghostty.app"
+              "Rex.app"
             ];
             RunAtLoad = true;
           };

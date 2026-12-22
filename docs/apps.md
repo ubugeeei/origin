@@ -61,6 +61,7 @@ These are exposed directly into `/Applications` after `darwin-rebuild switch`.
 
 ## Why these are not all in the flake yet
 
+- `Rex` is installed from the vendor disk image and updates itself. See [manual-steps.md](manual-steps.md#rex-terminal).
 - `ghostty` is installed from `ghostty-bin`.
 - `microsoft-edge` is custom-packaged in this repo from Microsoft's macOS pkg.
 - `azooKey` is now custom-packaged in this repo, but input-source enablement still needs macOS settings plus logout/login.

@@ -12,6 +12,7 @@ The current flake intentionally leaves a few macOS-specific items outside the ac
 
 - `Dia` installation source
 - `Vide` installation, because it is not open-source and is not packaged by this repo
+- `Rex` installation, because it updates itself
 
 ## Editor Notes
 
@@ -30,6 +31,16 @@ This machine already has `Dia.app` installed and `dia` is already set as the def
 Once Dia publishes a stable macOS download URL, add a custom package similar to `src/tynix/src/pkgs/azookey-mac.tynix` or `src/tynix/src/pkgs/microsoft-edge-mac.tynix`, then keep using [set-default-browser.sh](../_legacy/set-default-browser.sh) to enforce the browser default.
 That wrapper delegates to `ush` through `_legacy/run-ush.sh` and can fall back to `nix run "path:$PWD#ush"`, so it does not have to wait for the login shell switch.
 If the repo has fresh `.tynix` changes, run `./src/tynix/sync.sh` before the wrapper so the generated runtime `.nix` files are up to date.
+
+## Rex Terminal
+
+`Rex` is the everyday terminal; `Ghostty` stays installed as a fallback and no longer starts at login.
+This repo manages the key bindings, font, padding, and cursor style, starts Rex at login, and frees `Control+Space` from the macOS input source shortcut.
+
+1. Install Rex from <https://www.superlogical.com/rex/download>.
+2. Import `~/.config/rex/themes/Origin Dark` in `Settings` > `Themes` and select it for light and dark.
+3. In `Settings` > `Terminal`, set the line height to `8`%, make the Option key send Alt, and turn cursor blinking off.
+4. In `Settings` > `Interface` > `Quick Terminal`, record `Control+Space`, pin it to the left, and set the width to 50% and the height to 100%.
 
 ## Vite+ Runtime Notes
 
@@ -54,7 +65,6 @@ If the repo has fresh `.tynix` changes, run `./src/tynix/sync.sh` before the wra
 `Karabiner-Elements` is now installed by Nix and configured for:
 
 - `Command+Space` -> Raycast
-- `Shift+Space` -> toggle Ghostty on the left half of the active screen
 - `Control+Option+Left` -> Raycast `Left Half`
 - `Control+Option+Right` -> Raycast `Right Half`
 - `Control+Option+Up` -> Raycast `Maximize Width`

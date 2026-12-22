@@ -326,6 +326,35 @@ let
     };
     aliases = ushShellAliases;
   };
+  # Ghostty theme syntax, which Rex can import as well.
+  terminalColors = ''
+    background = #181818
+    foreground = #d8dee9
+    cursor-color = #7bb8ac
+    cursor-text = #181818
+    selection-background = #3e4c56
+    selection-foreground = #ebeff5
+    palette = 0=#282c34
+    palette = 1=#d98992
+    palette = 2=#a7c99a
+    palette = 3=#e5c08b
+    palette = 4=#91b6d5
+    palette = 5=#c6abd6
+    palette = 6=#7bb8ac
+    palette = 7=#d8dee9
+    palette = 8=#87909f
+    palette = 9=#e7a1a8
+    palette = 10=#bed7b3
+    palette = 11=#eed1a9
+    palette = 12=#b1cce2
+    palette = 13=#d7c1e3
+    palette = 14=#9fcfc3
+    palette = 15=#ebeff5
+  '';
+  # Ghostty's `shift+enter=text:\x1b\r`: ESC CR is what alt+enter sends.
+  rexConfig = ''
+    rex.bind("shift+enter", "pane.send_key", { key = "alt+enter" })
+  '';
   ghosttyConfig = ''
     command = ${interactiveUshPath}
     env = XDG_CONFIG_HOME=${homeDir}/.config
@@ -344,33 +373,12 @@ let
     quick-terminal-screen = main
     quick-terminal-size = 50%
     shell-integration = detect
-    background = #181818
-    foreground = #d8dee9
-    cursor-color = #7bb8ac
-    cursor-text = #181818
-    selection-background = #3e4c56
-    selection-foreground = #ebeff5
     cursor-style = bar
     cursor-style-blink = false
-    palette = 0=#282c34
-    palette = 1=#d98992
-    palette = 2=#a7c99a
-    palette = 3=#e5c08b
-    palette = 4=#91b6d5
-    palette = 5=#c6abd6
-    palette = 6=#7bb8ac
-    palette = 7=#d8dee9
-    palette = 8=#87909f
-    palette = 9=#e7a1a8
-    palette = 10=#bed7b3
-    palette = 11=#eed1a9
-    palette = 12=#b1cce2
-    palette = 13=#d7c1e3
-    palette = 14=#9fcfc3
-    palette = 15=#ebeff5
     window-inherit-working-directory = true
     window-padding-x = 18
     window-padding-y = 14
+    ${terminalColors}
   '';
   mkKarabinerShellCommandRule =
     {
@@ -639,7 +647,7 @@ in
     rmdir "$HOME/Applications/Home Manager Apps" 2>/dev/null || true
   '';
 
-  home.activation.disableSpotlightHotkeys = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  home.activation.disableConflictingHotkeys = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     plist="$HOME/Library/Preferences/com.apple.symbolichotkeys.plist"
     mkdir -p "$HOME/Library/Preferences"
     if [ ! -f "$plist" ]; then
@@ -653,6 +661,8 @@ in
       /usr/libexec/PlistBuddy -c "Add :AppleSymbolicHotKeys:$key:enabled integer 0" "$plist"
     }
 
+    # Control+Space (previous input source) belongs to the Rex quick terminal.
+    ensure_disabled 60
     ensure_disabled 64
     ensure_disabled 65
     /usr/bin/killall cfprefsd >/dev/null 2>&1 || true
@@ -691,6 +701,15 @@ in
   home.file."Library/Application Support/com.mitchellh.ghostty/config" = {
     force = true;
     text = ghosttyConfig;
+  };
+
+  xdg.configFile."rex/init.lua" = {
+    force = true;
+    text = rexConfig;
+  };
+  xdg.configFile."rex/themes/Origin Dark" = {
+    force = true;
+    text = terminalColors;
   };
 
   xdg.configFile."karabiner/karabiner.json".text = karabinerConfig;
