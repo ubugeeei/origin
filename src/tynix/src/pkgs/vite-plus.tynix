@@ -15,11 +15,11 @@ let
   macPackages = {
     aarch64 = {
       packageName = "darwin-arm64";
-      hash = "sha512-PFpvpBUCqlvS1f2oCsNHnJSFHT7SOK/QeCJwhs/GLcvtOyyAY4tT6QmxyZzom4D33g63GfZ6y25e3yyFkchncg==";
+      hash = "sha512-2txqwO585ECuQvX5VEDohmHc3WTcTXyESrMpU+7KFv1qxuwRneskMz5CZf3B4IJGguFeFWkPE2DKB/lvcNVB+A==";
     };
     x86_64 = {
       packageName = "darwin-x64";
-      hash = "sha512-fjkt6aSsgfVZlc4EmLrAazA0PeFzsdSnRfGbh7fWn5UWGQJLiz0LDvCUyLcfmGoZQqDjhwkwBun2YkK1leNTnQ==";
+      hash = "sha512-KhvRD/CHDqZYGzscwuy7mJraZYAV93PCiqd/w/JWp5IWqDyLoKlHtujEDjMMIfkBwoE6+rrF+gMjlpGdHgeTMQ==";
     };
   };
 
@@ -27,21 +27,21 @@ let
     aarch64 = {
       gnu = {
         packageName = "linux-arm64-gnu";
-        hash = "sha512-b0LzCEUoFiuezkGqp7153FygQlHUZ4ffyEatJ2U0R25g13vcjQ4sgqn9d1Nbdkw3eQQ/T5scb1TUS1YSc4IOzw==";
+        hash = "sha512-R2sCktVdMpKnumn94rZyh/3/kUS28tW9siaTFw0WboablGXfpMWtFv/S4YNBZ/prK4W/36D4TGQmjLc+Koe64A==";
       };
       musl = {
         packageName = "linux-arm64-musl";
-        hash = "sha512-HsjRshkFtv4aHgnicPr57z6OV5VojgcahsSbdYUPnsyWNA3Z1Gb5L7QjSpAmi7w0NOZeYEhEqVoziY2ZarEqNQ==";
+        hash = "sha512-Z6asiviXX2Hsjpo2XmAo/PvHR4NX3uIgXQI4mvg+auB9ZJfP+sIxyV7jR1R8y6LZpRL8ovqitjbOYeyvGjgkuQ==";
       };
     };
     x86_64 = {
       gnu = {
         packageName = "linux-x64-gnu";
-        hash = "sha512-lNnY8ULsZ1AdO1DiSDqHWfxq1kT91aUroMFFq2ROSG3SyP1cmmNkCvMdOiYlNPh1P8DamBYG2q2JoqUJlA4kMQ==";
+        hash = "sha512-I0nO4yYOynNfw+ddmNvpk29YiHqJ0llEhbUhR5V0wnfxbQuiAlkHaNH6/1/twugDxIXBMjxDUZg5SvodKR9X2A==";
       };
       musl = {
         packageName = "linux-x64-musl";
-        hash = "sha512-u+l7ZaN5CRuwHMCuDEh+ZHeYPcvPQRyTHeNn2gQf4ZMocwm2CDjFFDQt6CruRtdBD4Zbg282CkVKNvv1sxFpdw==";
+        hash = "sha512-qzsY8rhYO+gm/sHy6p255gyUphCWAs5M9lTyQg3ybnCiyRiM3/DXIkThIRx7EkswL2JjnslDCndtDx4ejW8oWg==";
       };
     };
   };
@@ -49,11 +49,11 @@ let
   winPackages = {
     aarch64 = {
       packageName = "win32-arm64-msvc";
-      hash = "sha512-KP05N7exKDUduHS4ZFGs+GAeoKX8gsC9SQgjNfFM3JsWbddBg94FDWZiynGx59VEpB4JeQD4rc/Bv6hQ+Z1PtA==";
+      hash = "sha512-FaThkF+3SCGo+pY4acHOYQNFFGvRq8YTBss9XwjUFUqTsDhC7ITGxHliyd7Q2Tfy8XPh3ZoAHBo+wk2Tz7UWwA==";
     };
     x86_64 = {
       packageName = "win32-x64-msvc";
-      hash = "sha512-Xq4oyeUjxn82+T2irZXWCFlavIDpifcrGXGCVz1Y5Et/XPaGPjRapT2aF6prqrhJEGZn8ybnEzUWA9tnFxFU6A==";
+      hash = "sha512-6VoPrXLkFRgH7G0SYHfZpALeFHgwtbFcD1YnUYnUBjDNz0jmEzM6rBbZyOsLPutl5Fmga5OLhfogPkqi5Q0qhQ==";
     };
   };
 
@@ -113,7 +113,7 @@ let
 in
 stdenvNoCC.mkDerivation rec {
   pname = "vite-plus";
-  version = "1.1.0";
+  version = "1.11.1";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@voidzero-dev/vite-plus-cli-${packageName}/-/vite-plus-cli-${packageName}-${version}.tgz";

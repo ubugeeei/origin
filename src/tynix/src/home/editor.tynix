@@ -55,7 +55,7 @@ let
             buffer_font_family = "Nova";
             buffer_font_fallbacks = [ "JetBrainsMono Nerd Font Mono" ];
             features = {
-              edit_prediction_provider = "copilot";
+              edit_prediction_provider = "none";
             };
             file_types = {
               tynix = [ "*.d.tynix" ];

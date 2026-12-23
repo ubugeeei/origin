@@ -326,7 +326,7 @@ let
     };
     aliases = ushShellAliases;
   };
-  # Ghostty theme syntax, which Rex can import as well.
+  # Rex imports themes written in Ghostty syntax.
   terminalColors = ''
     background = #181818
     foreground = #d8dee9
@@ -351,35 +351,10 @@ let
     palette = 14=#9fcfc3
     palette = 15=#ebeff5
   '';
-  # Ghostty's `shift+enter=text:\x1b\r`: ESC CR is what alt+enter sends.
+  # alt+enter sends ESC CR, which programs read as a newline key.
   rexConfig = ''
     rex.bind("shift+enter", "pane.send_key", { key = "alt+enter" })
     rex.bind("shift+space", "client.quick_terminal.toggle")
-  '';
-  ghosttyConfig = ''
-    command = ${interactiveUshPath}
-    env = XDG_CONFIG_HOME=${homeDir}/.config
-    env = XDG_CACHE_HOME=${homeDir}/.cache
-    env = XDG_DATA_HOME=${homeDir}/.local/share
-    env = XDG_STATE_HOME=${homeDir}/.local/state
-    font-family = "JetBrainsMono Nerd Font Mono"
-    font-size = 14
-    font-thicken = false
-    adjust-cell-height = 8%
-    keybind = global:shift+space=toggle_quick_terminal
-    keybind = shift+enter=text:\x1b\r
-    macos-option-as-alt = true
-    quick-terminal-animation-duration = 0
-    quick-terminal-position = left
-    quick-terminal-screen = main
-    quick-terminal-size = 50%
-    shell-integration = detect
-    cursor-style = bar
-    cursor-style-blink = false
-    window-inherit-working-directory = true
-    window-padding-x = 18
-    window-padding-y = 14
-    ${terminalColors}
   '';
   mkKarabinerShellCommandRule =
     {
@@ -555,6 +530,13 @@ in
     sd
     choose
     cargo-edit
+    cargo-tauri
+    elan
+    idris2
+    kani
+    rust-script
+    tokei
+    yarn
     origin-toolchains
     delve
     vite-plus
@@ -662,7 +644,7 @@ in
       /usr/libexec/PlistBuddy -c "Add :AppleSymbolicHotKeys:$key:enabled integer 0" "$plist"
     }
 
-    # Control+Space (previous input source) belongs to the Rex quick terminal.
+    # Keep Control+Space (previous input source) free for terminal programs.
     ensure_disabled 60
     ensure_disabled 64
     ensure_disabled 65
@@ -694,15 +676,6 @@ in
   # ush resolves its macOS config via ProjectDirs under Library/Application Support.
   home.file."Library/Application Support/dev.ubugeeei.ush/config.json".text = ushConfig;
   home.file."Library/Application Support/dev.ubugeeei.ush/rc.sh".text = ushRc;
-
-  xdg.configFile."ghostty/config".text = ghosttyConfig;
-
-  # Ghostty on macOS also looks under Application Support when XDG variables
-  # are not yet present in the app launch environment.
-  home.file."Library/Application Support/com.mitchellh.ghostty/config" = {
-    force = true;
-    text = ghosttyConfig;
-  };
 
   xdg.configFile."rex/init.lua" = {
     force = true;
@@ -790,14 +763,6 @@ in
     text = ''
       #!${pkgs.bash}/bin/bash
       exec ${pkgs.zed-editor}/bin/zeditor "$@"
-    '';
-  };
-
-  home.file.".local/bin/ghostty" = {
-    executable = true;
-    text = ''
-      #!${pkgs.bash}/bin/bash
-      exec ${pkgs.ghostty-bin}/bin/ghostty "$@"
     '';
   };
 

@@ -13,16 +13,12 @@ let
   exposedApps = [
     "ChatGPT.app"
     "Claude.app"
-    "Cursor.app"
     "Discord.app"
     "Firefox.app"
-    "Ghostty.app"
     "Gmail.app"
     "Google Calendar.app"
     "Google Chrome.app"
     "Karabiner-Elements.app"
-    "Kimi.app"
-    "Microsoft Edge.app"
     "Obsidian.app"
     "Orca.app"
     "Raycast.app"
@@ -30,24 +26,33 @@ let
     "Spotify.app"
     "Twitter.app"
     "Visual Studio Code.app"
-    "Wavebox.app"
     "Zed.app"
     "azooKeyMac.app"
     "zoom.us.app"
   ];
+  # These apps update themselves, so activation installs them only when they are
+  # missing instead of replacing a newer copy with the pinned one.
+  seededApps = [
+    "Ardia.app"
+    "Rex.app"
+  ];
   renderTemplate = path: from: to:
     builtins.replaceStrings from to (builtins.readFile path);
-  allowedAppsArgs = pkgs.lib.concatMapStringsSep " " (app: "'" + app + "'") exposedApps;
+  quoteApps = apps: pkgs.lib.concatMapStringsSep " " (app: "'" + app + "'") apps;
+  allowedAppsArgs = quoteApps exposedApps;
+  seededAppsArgs = quoteApps seededApps;
   appEnvPath = builtins.toString appEnv;
   applicationsScript =
     renderTemplate
       ../../../src/templates/nix/modules/darwin/desktop-apps/applications.sh
       [
         "@ALLOWED_APPS@"
+        "@SEEDED_APPS@"
         "@APP_ENV@"
       ]
       [
         allowedAppsArgs
+        seededAppsArgs
         appEnvPath
       ];
   inputMethodsScript =
@@ -63,19 +68,16 @@ in
       pkgs.gmail-app
       pkgs.google-calendar-app
       pkgs.twitter-app
-      pkgs.microsoft-edge-mac
+      pkgs.ardia-mac
+      pkgs.rex-mac
       pkgs.raycast
-      pkgs.ghostty-bin
       pkgs.zed-editor
       pkgs.vscode
-      pkgs.code-cursor
       pkgs.chatgpt
       pkgs.claude-desktop
-      pkgs.kimi-mac
       pkgs.discord
       pkgs.firefox
       pkgs.google-chrome
-      pkgs.wavebox-mac
       pkgs.orca-mac
       pkgs.obsidian
       pkgs.slack

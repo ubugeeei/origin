@@ -187,8 +187,6 @@ Sign into:
 
 - Claude
 - ChatGPT (this is the desktop app that now carries Codex; the separate `Codex.app` was discontinued in July 2026)
-- Cursor
-- Kimi
 
 The `codex` CLI is installed separately by Home Manager and authenticates with the same ChatGPT account through `codex login`.
 
@@ -196,11 +194,9 @@ The `codex` CLI is installed separately by Home Manager and authenticates with t
 
 Sign into:
 
+- Ardia
 - Chrome
-- Wavebox
 - Gmail
 - Google Calendar
-
-Wavebox uses its own account, which carries the workspace, profiles, and app tabs between machines.
 
 Safari is built into macOS and remains available even though it is not installed by Nix.

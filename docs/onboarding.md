@@ -134,7 +134,7 @@ See [workspace.md](./workspace.md).
 8. Use `vp env pin lts` inside JS projects that should follow the latest LTS release.
 9. Rust and Go are ready after `./_legacy/apply.sh`; `cargo install` targets `~/.cargo/bin` and `go install` targets `~/go/bin`, and both stay on PATH.
 10. Start Colima before first Docker use.
-11. On this machine Dia is already the default browser. On another machine, install Dia first, then run [set-default-browser.sh](../_legacy/set-default-browser.sh) with `dia`.
+11. Open Ardia and make it the default browser.
 12. Remove bundled Apple apps you do not want.
 
 ## Known Gaps

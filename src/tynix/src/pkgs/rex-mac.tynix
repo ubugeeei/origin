@@ -4,33 +4,30 @@ let
   package = (args :: {
     stdenvNoCC :: dynamic;
     fetchurl :: dynamic;
-    undmg :: dynamic;
+    _7zz :: dynamic;
     lib :: dynamic;
   }):
     let
       stdenvNoCC = args.stdenvNoCC;
       fetchurl = args.fetchurl;
-      undmg = args.undmg;
+      _7zz = args._7zz;
       lib = args.lib;
     in
 stdenvNoCC.mkDerivation rec {
-  pname = "wavebox-mac";
-  version = "151.2.154.2";
+  pname = "rex-mac";
+  version = "1.0.1";
 
+  # Only seeds a missing install; Rex updates itself afterwards.
   src = fetchurl {
-    # The published file name contains spaces, which cannot appear in a store
-    # path, so the fetched name is spelled out here.
-    name = "Install-Wavebox-${version}.dmg";
-    url = "https://download.wavebox.app/stable/macarm64/Install%20Wavebox%20${version}.dmg";
-    hash = "sha256-BiacQypbjONz0AcPhz6sV+C2UjHIwKFlDioejTJwhf8=";
+    url = "https://blob.superlogical.com/public/rex-app/stable/Rex-${version}-2429.dmg";
+    hash = "sha256-5WWGNllGURn83C4hlQsKJSRF2Il62rI+CQrVJ9HIDKM=";
   };
 
   nativeBuildInputs = [
-    undmg
+    _7zz
   ];
 
-  sourceRoot = ".";
-
+  dontUnpack = true;
   dontConfigure = true;
   dontBuild = true;
 
@@ -39,11 +36,11 @@ stdenvNoCC.mkDerivation rec {
   # macOS then refuses to launch the app.
   dontFixup = true;
 
-  installPhase = builtins.readFile ../../src/templates/nix/pkgs/wavebox-mac/install.sh;
+  installPhase = builtins.readFile ../../src/templates/nix/pkgs/rex-mac/install.sh;
 
   meta = {
-    description = "Wavebox productivity browser for macOS";
-    homepage = "https://wavebox.io/";
+    description = "Rex terminal and multiplexer for macOS";
+    homepage = "https://www.superlogical.com/rex";
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     license = lib.licenses.unfree;
     platforms = [ "aarch64-darwin" ];

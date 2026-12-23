@@ -29,4 +29,11 @@ find @APP_ENV@/Applications -maxdepth 1 -type l | while read -r app; do
   "$lsregister" -f "/Applications/$app_name" >/dev/null 2>&1 || true
 done
 
+# Self-updating apps: install once, then leave the copy in /Applications alone.
+for app_name in @SEEDED_APPS@; do
+  [ ! -e "/Applications/$app_name" ] || continue
+  /usr/bin/ditto "$(readlink -f "@APP_ENV@/Applications/$app_name")" "/Applications/$app_name"
+  "$lsregister" -f "/Applications/$app_name" >/dev/null 2>&1 || true
+done
+
 /usr/bin/killall Dock >/dev/null 2>&1 || true

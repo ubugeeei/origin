@@ -10,37 +10,28 @@
 
 The current flake intentionally leaves a few macOS-specific items outside the activation path until we have a reliable package source:
 
-- `Dia` installation source
 - `Vide` installation, because it is not open-source and is not packaged by this repo
-- `Rex` installation, because it updates itself
 
 ## Editor Notes
 
-`Vide` is the IDE developed by ubugeeei and is the editor used day to day, but it is not open-source, so it stays outside this repository-managed setup.
+`Orca` is the main IDE. `Zed` and `VS Code` are installed to verify editor integrations and LSP behavior.
 
-`Zed` is the next editor in regular use.
+`Vide` is not open-source, so it stays outside this repository-managed setup.
 
-`VS Code` and `Neovim` are installed mainly for verification work around editor integrations and LSP behavior for tools developed by ubugeeei rather than as daily editors.
+## Ardia Browser
 
-## Dia Browser
-
-As of March 13, 2026, the official Dia site appears to expose waitlist / invite flows rather than a public macOS download artifact. That means this repository cannot yet package Dia reproducibly from an official public installer.
-
-This machine already has `Dia.app` installed and `dia` is already set as the default browser. What remains manual is making that installation reproducible from this repository.
-
-Once Dia publishes a stable macOS download URL, add a custom package similar to `src/tynix/src/pkgs/azookey-mac.tynix` or `src/tynix/src/pkgs/microsoft-edge-mac.tynix`, then keep using [set-default-browser.sh](../_legacy/set-default-browser.sh) to enforce the browser default.
-That wrapper delegates to `ush` through `_legacy/run-ush.sh` and can fall back to `nix run "path:$PWD#ush"`, so it does not have to wait for the login shell switch.
-If the repo has fresh `.tynix` changes, run `./src/tynix/sync.sh` before the wrapper so the generated runtime `.nix` files are up to date.
+`Ardia` is the only everyday browser. Chrome and Firefox are kept for compatibility checks, and the Gmail, Google Calendar, and Twitter launchers use Chrome.
+Activation installs Ardia when it is missing; set it as the default browser from Ardia itself.
 
 ## Rex Terminal
 
-`Rex` is the everyday terminal; `Ghostty` stays installed as a fallback and no longer starts at login.
-This repo manages the key bindings, font, padding, and cursor style, starts Rex at login, and frees `Control+Space` from the macOS input source shortcut.
+`Rex` is the only terminal. Activation installs it when it is missing, and it updates itself afterwards.
+This repo manages the key bindings, font, padding, cursor style, and quick terminal placement, and starts Rex at login. `Shift+Space` toggles the quick terminal.
 
-1. Install Rex from <https://www.superlogical.com/rex/download>.
-2. Import `~/.config/rex/themes/Origin Dark` in `Settings` > `Themes` and select it for light and dark.
-3. In `Settings` > `Terminal`, set the line height to `8`%, make the Option key send Alt, and turn cursor blinking off.
-4. In `Settings` > `Interface` > `Quick Terminal`, record `Control+Space`, pin it to the left, and set the width to 50% and the height to 100%.
+1. Import `~/.config/rex/themes/Origin Dark` in `Settings` > `Themes` and select it for light and dark.
+2. In `Settings` > `Terminal`, set the line height to `8`%, make the Option key send Alt, and turn cursor blinking off.
+
+Restart Rex after the first apply; it reads the managed preferences only at launch.
 
 ## Vite+ Runtime Notes
 

@@ -124,10 +124,11 @@ let
             # the widened type instead of letting the literal types clash.
             url = builtins.listToAttrs ([
               {
-                name = "git@github.com:";
+                name = "https://github.com/";
                 value = {
                   insteadOf = [
-                    "https://github.com/"
+                    "git@github.com:"
+                    "ssh://git@github.com/"
                     "git://github.com/"
                   ];
                 };
@@ -156,7 +157,7 @@ let
         gh = {
           enable = true;
           settings = {
-            git_protocol = "ssh";
+            git_protocol = "https";
             editor = "zed";
             prompt = "enabled";
           };

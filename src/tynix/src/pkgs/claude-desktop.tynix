@@ -14,15 +14,15 @@ let
       lib = args.lib;
       # Anthropic publishes the universal build under a content-addressed file
       # name, so the build id has to be pinned next to the version.
-      build = "f65e386db0db64c8f8b39950e25adb11f5f5e3f3";
+      build = "2725f49e33ce3f892f8eaae5d66e86c1209260b5";
     in
 stdenvNoCC.mkDerivation rec {
   pname = "claude-desktop";
-  version = "1.40609.0";
+  version = "19.56994.1";
 
   src = fetchurl {
     url = "https://downloads.claude.ai/releases/darwin/universal/${version}/Claude-${build}.zip";
-    hash = "sha256-Xf7Nm0av6DkLnQwUPFa92CbW1QHCaG/rlOGgkyKW1Eo=";
+    hash = "sha256-B4xr+J8Y9xdLJvMb4U1uVnHG1v/I/1b0DwlqdK+RJtI=";
   };
 
   nativeBuildInputs = [

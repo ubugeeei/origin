@@ -137,6 +137,27 @@ in
               name = "Workspace.terminalCursorStyle";
               value = "bar";
             }
+            # Nova draws `◠` two cells wide, which breaks the prompt emoticon.
+            {
+              name = "Workspace.terminalFallbackFontNames";
+              value = [ "Menlo" ];
+            }
+            {
+              name = "Workspace.quickTerminalPin";
+              value = "left";
+            }
+            {
+              name = "Workspace.quickTerminalPinWidthPercent";
+              value = 100;
+            }
+            {
+              name = "Workspace.quickTerminalPinHeightPercent";
+              value = 100;
+            }
+            {
+              name = "Workspace.quickTerminalDisplay";
+              value = "withActiveWindow";
+            }
           ];
         }
         {

@@ -4,30 +4,30 @@ let
   package = (args :: {
     stdenvNoCC :: dynamic;
     fetchurl :: dynamic;
-    undmg :: dynamic;
+    unzip :: dynamic;
     lib :: dynamic;
   }):
     let
       stdenvNoCC = args.stdenvNoCC;
       fetchurl = args.fetchurl;
-      undmg = args.undmg;
+      unzip = args.unzip;
       lib = args.lib;
     in
 stdenvNoCC.mkDerivation rec {
-  pname = "kimi-mac";
-  version = "3.2.3";
+  pname = "ardia-mac";
+  version = "0.2.52";
 
+  # Only seeds a missing install; Ardia updates itself afterwards.
   src = fetchurl {
-    url = "https://kimi-img.moonshot.cn/app/download/mac/kimi_${version}.dmg";
-    hash = "sha256-jUAIEf9O3CyZXRO4ujvubHEhCedSre4jh0sWdZAwWXA=";
+    url = "https://github.com/ardia-browser/ardia/releases/download/v${version}/Ardia-${version}.zip";
+    hash = "sha256-Z0cZu7E7snZXqdO4Ao5Eu/xeBjNZ4T3UpK1ipq7IR/A=";
   };
 
   nativeBuildInputs = [
-    undmg
+    unzip
   ];
 
-  sourceRoot = ".";
-
+  dontUnpack = true;
   dontConfigure = true;
   dontBuild = true;
 
@@ -36,11 +36,11 @@ stdenvNoCC.mkDerivation rec {
   # macOS then refuses to launch the app.
   dontFixup = true;
 
-  installPhase = builtins.readFile ../../src/templates/nix/pkgs/kimi-mac/install.sh;
+  installPhase = builtins.readFile ../../src/templates/nix/pkgs/ardia-mac/install.sh;
 
   meta = {
-    description = "Kimi desktop app for macOS";
-    homepage = "https://www.moonshot.ai/";
+    description = "Ardia browser for macOS";
+    homepage = "https://ardia.dev/";
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     license = lib.licenses.unfree;
     platforms = [ "aarch64-darwin" ];

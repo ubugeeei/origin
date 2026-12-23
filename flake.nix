@@ -107,23 +107,23 @@
           delstack = import ./generated/pkgs/go-to-k-tool.nix {
             pkgs = final;
             name = "delstack";
-            version = "2.11.1";
+            version = "2.17.1";
             hashes = {
-              aarch64-darwin = "sha256-lH13EeZ2iSw87YbtNbA3+s64S4Z8xhnNbEVR3g6zhRI=";
-              x86_64-darwin = "sha256-MhKCrFCgxa8U0eKANACdU29HlTjx2yap8yQQ12Vz2RM=";
-              aarch64-linux = "sha256-mFlwqWzXFFaW2mH0Pu/J/kto4+qA5M4Z2TW0CxWoAYI=";
-              x86_64-linux = "sha256-s/DDbSxuWzvNfsa6OME7ibVXUpdKXpu7lw+MX78+s+0=";
+              aarch64-darwin = "sha256-Q9qSr1ar9clAUu6jEZAvpiXJ8E/p9C43IswWLcEU/+0=";
+              x86_64-darwin = "sha256-h3gA98tHqT7ibURWqZZ8Ly4Y3fqcMd1CGLKV4pjqZO4=";
+              aarch64-linux = "sha256-EbYvvrH86CaMgnSek0d4fd1x7PUCNqw4tZmlQB9XDU4=";
+              x86_64-linux = "sha256-Bu9VFKMkoTdxAIi0ueIGyZ4Bf/NsNGyoMUZ6Rro6Kiw=";
             };
           };
           markgate = import ./generated/pkgs/go-to-k-tool.nix {
             pkgs = final;
             name = "markgate";
-            version = "0.3.3";
+            version = "0.4.5";
             hashes = {
-              aarch64-darwin = "sha256-yG0YDRWNpZVTld+No0kvU0+RuZfLp33+p1cy1VhF8ak=";
-              x86_64-darwin = "sha256-aa1NqsY94EJ642H0ZY4RWS5fWwfJxptzphtNXV+G0J4=";
-              aarch64-linux = "sha256-KiiFztmG+uev+HzJCOqxsvD/6JRsi2Qmj4idEb9Ka08=";
-              x86_64-linux = "sha256-p3sxW9IyNusblKIARD8FTFz7qABr5EjihE6SNGxi6/c=";
+              aarch64-darwin = "sha256-5yYoYX6Fwj7uJlqXyccMDnRgoSHupvtPx8hT5U8TFjY=";
+              x86_64-darwin = "sha256-XOIFWLRptCOlAnvXKlVysO9Utt1H8a3oAwclQNDX23s=";
+              aarch64-linux = "sha256-r9YGpCfRgG1g48hK+Q7QRcmjuOn8DeV+fVdPyUpW6o0=";
+              x86_64-linux = "sha256-JfoRcdpAxolDpJJHFcs0JURzzYb8gPe4nyE67S6CGqs=";
             };
           };
           origin-toolchains = prev.buildEnv {
@@ -162,14 +162,24 @@
             import ./generated/pkgs/claude-desktop.nix {
               inherit stdenvNoCC fetchurl unzip lib;
             }) { };
-          kimi-mac = prev.callPackage ({
+          kani = import ./generated/pkgs/kani.nix { pkgs = final; };
+          ardia-mac = prev.callPackage ({
             stdenvNoCC,
             fetchurl,
-            undmg,
+            unzip,
             lib,
           }:
-            import ./generated/pkgs/kimi-mac.nix {
-              inherit stdenvNoCC fetchurl undmg lib;
+            import ./generated/pkgs/ardia-mac.nix {
+              inherit stdenvNoCC fetchurl unzip lib;
+            }) { };
+          rex-mac = prev.callPackage ({
+            stdenvNoCC,
+            fetchurl,
+            _7zz,
+            lib,
+          }:
+            import ./generated/pkgs/rex-mac.nix {
+              inherit stdenvNoCC fetchurl _7zz lib;
             }) { };
           moonbit = prev.callPackage ({
             stdenvNoCC,
@@ -192,7 +202,6 @@
           # STARSHIP_CONFIG. ush reads its config, aliases, and prompt once at
           # startup, before any rc file runs, so the environment has to be
           # repaired before the binary starts rather than from inside its rc.
-          # Ghostty already goes through the same repair in ~/.local/bin/ush.
           ush =
             let
               base = inputs.ush.packages.${system}.default.overrideAttrs (old: {
@@ -231,15 +240,6 @@
             import ./generated/pkgs/orca-mac.nix {
               inherit stdenvNoCC fetchurl unzip lib;
             }) { };
-          wavebox-mac = prev.callPackage ({
-            stdenvNoCC,
-            fetchurl,
-            undmg,
-            lib,
-          }:
-            import ./generated/pkgs/wavebox-mac.nix {
-              inherit stdenvNoCC fetchurl undmg lib;
-            }) { };
           gmail-app = final.chrome-webapp-bundle {
             appName = "Gmail";
             bundleId = "${machine.appNamespace}.gmail";
@@ -255,17 +255,6 @@
             bundleId = "${machine.appNamespace}.twitter";
             url = "https://x.com/";
           };
-          microsoft-edge-mac = prev.callPackage ({
-            stdenvNoCC,
-            fetchurl,
-            xar,
-            cpio,
-            gzip,
-            lib,
-          }:
-            import ./generated/pkgs/microsoft-edge-mac.nix {
-              inherit stdenvNoCC fetchurl xar cpio gzip lib;
-            }) { };
 
           # gam 7.43.4 pins chardet==5.2.0 while nixpkgs ships 6.0.0, so the
           # Python runtime dependency check fails even though the tool itself
@@ -298,6 +287,7 @@
     {
       packages.${system} = {
         inherit (pkgs) moonbit origin-toolchains origin-rust-toolchain delstack markgate vite-plus;
+        inherit (pkgs) ardia-mac rex-mac kani;
         inherit (pkgs) ush;
       };
 

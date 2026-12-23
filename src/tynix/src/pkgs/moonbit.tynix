@@ -13,17 +13,17 @@ let
     in
 stdenvNoCC.mkDerivation rec {
   pname = "moonbit";
-  version = "0.1.20260827";
+  version = "0.1.20261218";
 
   src = fetchurl {
     # MoonBit's public macOS download currently resolves through the latest alias.
     url = "https://cli.moonbitlang.com/binaries/latest/moonbit-darwin-aarch64.tar.gz";
-    hash = "sha256-n2F8mueLCOGTVOcKQgPCFX/1Nzx4w0CuvnIog0Qa5bU=";
+    hash = "sha256-qc1UasayWA64Sol9R+R5YIlSFni5/1LCofdTYZI4vNo=";
   };
 
   core = fetchurl {
     url = "https://cli.moonbitlang.com/cores/core-latest.tar.gz";
-    hash = "sha256-ZhQl35u4/3yxSX3Tyyioc7Wkdvs7B8WHoiVFP/0KqbQ=";
+    hash = "sha256-KbXesj0N7uF9+sWfcaaOdN9B1cb8OpSoAppQQEyIxeg=";
   };
 
   dontConfigure = true;

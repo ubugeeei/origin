@@ -15,11 +15,11 @@ let
     in
 stdenvNoCC.mkDerivation rec {
   pname = "orca-mac";
-  version = "1.4.209";
+  version = "1.4.320";
 
   src = fetchurl {
     url = "https://github.com/stablyai/orca/releases/download/v${version}/Orca-${version}-arm64-mac.zip";
-    hash = "sha256-fAqTMSM2qAcIkzvvm3vnJvx7LLFOSh+DJB7cCgCqDP8=";
+    hash = "sha256-mFmRHOdKhxV4byROr3cDuylP8G8hWbZrKiauJ8M25Lc=";
   };
 
   nativeBuildInputs = [

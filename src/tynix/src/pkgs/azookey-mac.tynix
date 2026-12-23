@@ -19,11 +19,11 @@ let
     in
 stdenvNoCC.mkDerivation rec {
   pname = "azookey-mac";
-  version = "0.1.4";
+  version = "0.1.5";
 
   src = fetchurl {
     url = "https://github.com/azooKey/azooKey-Desktop/releases/download/v${version}/azooKey-release-signed.pkg";
-    hash = "sha256-04kxXJKMKNpzLE6yrejtDBnIlv3wb4NTrGF9ldzys5w=";
+    hash = "sha256-yMZMe30w55y2P/+OGVMZICYqS7w7rNT1LSoUK/EOMOU=";
   };
 
   nativeBuildInputs = [
