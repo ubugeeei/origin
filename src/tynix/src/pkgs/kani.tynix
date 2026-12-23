@@ -6,7 +6,7 @@ let
       pkgs = args.pkgs;
       # Kani links against one exact compiler; keep this in step with the
       # `rust-toolchain-version` file inside the release bundle.
-      toolchain = pkgs.rust-bin.nightly."2026-08-21".default.override {
+      toolchain = pkgs.rust-bin.nightly."2026-08-21".minimal.override {
         extensions = [ "rust-src" "rustc-dev" "llvm-tools" ];
       };
     in
