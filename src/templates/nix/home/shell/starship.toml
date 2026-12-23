@@ -3,9 +3,11 @@ command_timeout = 1000
 format = "$directory$git_branch$line_break$character"
 right_format = ""
 
+# `و` is Arabic, so sharing a font with `)` makes Rex shape both right-to-left and
+# mirror the parenthesis. Bold puts it in a separate font run.
 [character]
-error_symbol = '[\( ◠ ‿ ◠\)و](#d98992)'
-success_symbol = '[\( ◠ ‿ ◠\)و](#7bb8ac)'
+error_symbol = '[\( ◠ ‿ ◠\)](#d98992)[و](bold #d98992)'
+success_symbol = '[\( ◠ ‿ ◠\)](#7bb8ac)[و](bold #7bb8ac)'
 vimcmd_symbol = "[❮](#c6abd6)"
 
 [directory]

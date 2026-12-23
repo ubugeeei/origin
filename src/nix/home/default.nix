@@ -354,6 +354,7 @@ let
   # Ghostty's `shift+enter=text:\x1b\r`: ESC CR is what alt+enter sends.
   rexConfig = ''
     rex.bind("shift+enter", "pane.send_key", { key = "alt+enter" })
+    rex.bind("shift+space", "client.quick_terminal.toggle")
   '';
   ghosttyConfig = ''
     command = ${interactiveUshPath}
