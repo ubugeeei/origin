@@ -25,7 +25,7 @@ pkgs.stdenvNoCC.mkDerivation rec {
   dontBuild = true;
   dontFixup = true;
 
-  toolchain = toolchain;
+  rustToolchain = toolchain;
   installPhase = builtins.readFile ../../src/templates/nix/pkgs/kani/install.sh;
 
   meta = {

@@ -8,14 +8,14 @@ esac
 
 mkdir -p "$out/bin" "$out/libexec"
 cp -R . "$out/libexec/kani"
-ln -s "$toolchain" "$out/libexec/kani/toolchain"
+ln -s "$rustToolchain" "$out/libexec/kani/toolchain"
 
 # Upstream's `cargo install kani-verifier` proxies pick the mode through argv[0].
 for command in kani cargo-kani; do
   makeWrapper "$out/libexec/kani/bin/kani-driver" "$out/bin/$command" \
     --argv0 "$command" \
     --set RUSTUP_TOOLCHAIN "$expected" \
-    --prefix PATH : "$out/libexec/kani/bin:$toolchain/bin"
+    --prefix PATH : "$out/libexec/kani/bin:$rustToolchain/bin"
 done
 
 runHook postInstall
